@@ -56,7 +56,8 @@ The project follows these structural and naming rules:
 - `src/components`: reusable UI components (Header, Footer, Map, card components, etc.).
   - Each component lives in its own folder using **kebab-case** (e.g. `header`, `footer`, `destination-card`).
   - Component files use **PascalCase** (e.g. `Header.jsx`, `Footer.jsx`, `DestinationCard.jsx`).
-- `src/pages`: top‑level pages for routing.
+- `src/services`: centralized access to third-party services (e.g. `firebase.js`) and business logic (`dataService.js`).
+- `src/pages`: top-level pages for routing.
   - Each page has its own folder using **kebab-case** (e.g. `home`, `about`, `contact`).
   - Page files use **PascalCase** (e.g. `Home.jsx`, `About.jsx`, `Contact.jsx`).
 - `src/data`: data files in **kebab-case** (e.g. `sneakers.js`) exporting JSON‑like arrays.
@@ -142,6 +143,7 @@ To maximize the project grade, the following 3 interactive React features have b
 1. **Professional Dark Mode**: A persistent theme switcher (sun/moon SVG icons) that uses a sleek slate-grey palette. It includes **custom CSS filters for the Leaflet Map**, ensuring the entire UI remains cohesive in dark mode.
 2. **Interactive Sneaker Slider**: A custom-built horizontal carousel on the Home page that allows users to navigate through featured products with smooth transitions and responsive logic.
 3. **Sneaker Match Mini-game**: An algorithmic quiz that recommends the ideal sneaker from the database based on user preferences, demonstrating complex conditional rendering and array filtering.
+4. **Data Management System**: A dedicated Admin page that allows importing and exporting community posts using Firebase Firestore. Supports multiple formats: JSON, CSV, and XML.
 
 ---
 
@@ -205,6 +207,22 @@ Below is the screenshot using an RSS Feed Reader software (Showing the local `/f
 <img src="public/screenshot1.png" width="400" alt="RSS Reader Screenshot 1" />
 
 <img src="public/screenshot2.png" width="400" alt="RSS Reader Screenshot 2" />
+
+---
+
+## 📂 Data Import/Export (UT4 Requirements)
+
+The application supports importing and exporting data in three different formats. Below are links to the example files:
+
+- [Example Data (JSON)](/examples/datos.json)
+- [Example Data (CSV)](/examples/datos.csv)
+- [Example Data (XML)](/examples/datos.xml)
+
+Features:
+- **Centralized Service**: All Firebase access is centralized in `src/services/firebase.js`.
+- **Dynamic Export**: Users can export the current live data from Firebase to any of the supported formats.
+- **Editable Import**: Before final submission to Firebase, users can live-edit the imported data in a table format.
+- **Git Flow**: The project uses a dedicated `feature/import-and-export` branch, merged into `develop` and then into `main`.
 
 
 ---

@@ -8,6 +8,7 @@ import Footer from "./components/footer/Footer";
 import Privacy from "./pages/privacy/Privacy";
 import Terms from "./pages/terms/Terms";
 import Rss from "./pages/rss/Rss";
+import AdminPage from "./pages/admin/AdminPage";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/rss" element={<Rss />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
       <Footer />

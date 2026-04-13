@@ -61,6 +61,9 @@ function Header() {
           <Link to="/rss" className="nav-link">
             RSS
           </Link>
+          <Link to="/admin" className="nav-link">
+            Admin
+          </Link>
         </nav>
 
         <div className="header-cta">
@@ -105,6 +108,7 @@ function Header() {
             <Link to="/about" className="mobile-nav-link" onClick={closeMobileMenu}>About</Link>
             <Link to="/contact" className="mobile-nav-link" onClick={closeMobileMenu}>Contact</Link>
             <Link to="/rss" className="mobile-nav-link" onClick={closeMobileMenu}>RSS</Link>
+            <Link to="/admin" className="mobile-nav-link" onClick={closeMobileMenu}>Admin</Link>
             <button className="mobile-header-button" onClick={closeMobileMenu}>Sign in</button>
           </nav>
         </div>

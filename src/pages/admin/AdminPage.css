@@ -1,0 +1,144 @@
+.admin-page {
+  padding: 8rem 2rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--text-color, #333);
+}
+
+.admin-page h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #ff4d4d, #f9cb28);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.status-msg {
+  background: rgba(249, 203, 40, 0.1);
+  padding: 1rem;
+  border-left: 4px solid #f9cb28;
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.admin-section {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.admin-section h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: var(--primary-color, #ff4d4d);
+}
+
+.import-controls, .export-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+#file-upload {
+  display: none;
+}
+
+.btn-primary, .btn-secondary, .btn-export, .btn-refresh {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff4d4d, #ff6b6b);
+  color: white;
+}
+
+.btn-primary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-color, #333);
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.btn-export {
+  background: #28a745;
+  color: white;
+}
+
+.btn-refresh {
+  background: #007bff;
+  color: white;
+}
+
+.btn-primary:hover, .btn-export:hover, .btn-refresh:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.preview-table-container, .db-table-container {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.admin-table th, .admin-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.admin-table th {
+  background: rgba(0,0,0,0.02);
+  font-weight: 600;
+}
+
+.admin-table input, .admin-table textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  color: #333;
+}
+
+.admin-table textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+/* Dark mode support if applicable */
+@media (prefers-color-scheme: dark) {
+  .admin-page {
+    color: #e0e0e0;
+  }
+  .btn-secondary {
+    color: white;
+    border-color: rgba(255,255,255,0.1);
+  }
+  .admin-table input, .admin-table textarea {
+    background: #2d2d2d;
+    color: #e0e0e0;
+    border-color: #444;
+  }
+}

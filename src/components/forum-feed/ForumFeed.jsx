@@ -9,7 +9,7 @@ import {
   query, 
   orderBy 
 } from "firebase/firestore";
-import { db } from "../../firebase";
+import { db } from "../../services/firebase";
 import "./ForumFeed.css";
 
 function ForumFeed() {
