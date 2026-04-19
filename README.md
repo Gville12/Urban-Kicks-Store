@@ -219,10 +219,10 @@ Use these functional samples to test the import capabilities. Our system parses 
 
 | Default Formats | Modern Formats (Bonus) | Spreadsheet Formats (Bonus 50%) |
 | :--- | :--- | :--- |
-| [datos.json](/examples/datos.json) | [datos.yaml](/examples/datos.yaml) | [datos.xlsx](/examples/datos.xlsx) |
-| [datos.csv](/examples/datos.csv) | [datos.tsv](/examples/datos.tsv) | [datos.xls](/examples/datos.xls) |
-| [datos.xml](/examples/datos.xml) | [datos.txt](/examples/datos.txt) | [datos.ods](/examples/datos.ods) |
-| | [datos.html](/examples/datos.html) | |
+| [data.json](/examples/data.json) | [data.yaml](/examples/data.yaml) | [data.xlsx](/examples/data.xlsx) |
+| [data.csv](/examples/data.csv) | [data.tsv](/examples/data.tsv) | [data.xls](/examples/data.xls) |
+| [data.xml](/examples/data.xml) | [data.txt](/examples/data.txt) | [data.ods](/examples/data.ods) |
+| | [data.html](/examples/data.html) | |
 
 ### Technical Compliance
 - **Centralized Service Architecture**: Following best practices, all Firebase interactions and parsing logic are centralized in the `src/services/` directory (`firebase.js` and `dataService.js`). Components do not access the DB directly.

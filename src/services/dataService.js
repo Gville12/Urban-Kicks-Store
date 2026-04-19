@@ -28,27 +28,27 @@ export const dataService = {
   },
   exportToJSON(data) {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    this._download(blob, "datos.json");
+    this._download(blob, "data.json");
   },
   exportToCSV(data) {
     const csv = Papa.unparse(data);
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    this._download(blob, "datos.csv");
+    this._download(blob, "data.csv");
   },
   exportToTSV(data) {
     const tsv = Papa.unparse(data, { delimiter: '\t' });
     const blob = new Blob([tsv], { type: "text/tab-separated-values;charset=utf-8;" });
-    this._download(blob, "datos.tsv");
+    this._download(blob, "data.tsv");
   },
   exportToTXT(data) {
     const txt = Papa.unparse(data, { delimiter: '|' });
     const blob = new Blob([txt], { type: "text/plain;charset=utf-8;" });
-    this._download(blob, "datos.txt");
+    this._download(blob, "data.txt");
   },
   exportToYAML(data) {
     const yamlStr = yaml.dump(data);
     const blob = new Blob([yamlStr], { type: "text/yaml;charset=utf-8;" });
-    this._download(blob, "datos.yaml");
+    this._download(blob, "data.yaml");
   },
   exportToXML(data) {
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<posts>\n';
@@ -61,29 +61,54 @@ export const dataService = {
     });
     xml += '</posts>';
     const blob = new Blob([xml], { type: "application/xml" });
-    this._download(blob, "datos.xml");
+    this._download(blob, "data.xml");
   },
   _exportSpreadsheet(data, ext, bookType) {
     const wb = xlsx.utils.book_new();
     const ws = xlsx.utils.json_to_sheet(data);
-    xlsx.utils.book_append_sheet(wb, ws, "Datos");
+    xlsx.utils.book_append_sheet(wb, ws, "Data");
     const wbout = xlsx.write(wb, { bookType: bookType, type: "array" });
     const blob = new Blob([wbout], { type: "application/octet-stream" });
-    this._download(blob, `datos.${ext}`);
+    this._download(blob, `data.${ext}`);
   },
   exportToXLSX(data) { this._exportSpreadsheet(data, "xlsx", "xlsx"); },
   exportToXLS(data) { this._exportSpreadsheet(data, "xls", "biff8"); },
   exportToODS(data) { this._exportSpreadsheet(data, "ods", "ods"); },
   exportToHTML(data) { this._exportSpreadsheet(data, "html", "html"); },
-  parseJSON(content) { return JSON.parse(content); },
-  parseYAML(content) { return yaml.load(content); },
+  _normalizeData(data) {
+    if (!Array.isArray(data)) return data;
+    
+    // Mapping for Spanish to English translations
+    const keyMap = {
+      'titulo': 'title',
+      'categoria': 'category',
+      'autor': 'author',
+      'contenido': 'content'
+    };
+
+    return data.map(item => {
+      const normalized = {};
+      Object.keys(item).forEach(key => {
+        const lowerKey = key.toLowerCase();
+        // If the key exists in our map, use the English version, otherwise use the lowercased key
+        const finalKey = keyMap[lowerKey] || lowerKey;
+        normalized[finalKey] = item[key];
+      });
+      return normalized;
+    });
+  },
+
+  parseJSON(content) { return this._normalizeData(JSON.parse(content)); },
+  parseYAML(content) { return this._normalizeData(yaml.load(content)); },
+
   parseTextFormat(content, config) {
     const results = Papa.parse(content, { header: true, skipEmptyLines: true, ...config });
-    return results.data;
+    return this._normalizeData(results.data);
   },
   parseCSV(content) { return this.parseTextFormat(content, { delimiter: ',' }); },
   parseTSV(content) { return this.parseTextFormat(content, { delimiter: '\t' }); },
   parseTXT(content) { return this.parseTextFormat(content, { delimiter: '|' }); },
+
   parseXML(content) {
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(content, "text/xml");
@@ -94,19 +119,22 @@ export const dataService = {
         const item = {};
         for (let j = 0; j < post.children.length; j++) {
             const child = post.children[j];
-            item[child.tagName] = child.textContent;
+            item[child.tagName.toLowerCase()] = child.textContent;
         }
         data.push(item);
     }
-    return data;
+    return this._normalizeData(data);
   },
+
   _parseSpreadsheet(contentArrayBuffer) {
     const data = new Uint8Array(contentArrayBuffer);
     const wb = xlsx.read(data, { type: "array" });
     const wsname = wb.SheetNames[0];
     const ws = wb.Sheets[wsname];
-    return xlsx.utils.sheet_to_json(ws);
+    const json = xlsx.utils.sheet_to_json(ws);
+    return this._normalizeData(json);
   },
+
   parseXLSX(buffer) { return this._parseSpreadsheet(buffer); },
   parseXLS(buffer) { return this._parseSpreadsheet(buffer); },
   parseODS(buffer) { return this._parseSpreadsheet(buffer); },

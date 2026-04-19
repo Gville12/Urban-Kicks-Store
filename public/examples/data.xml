@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<posts>
+  <post>
+    <title>Adidas Forum Low</title>
+    <category>sneakers</category>
+    <author>Admin</author>
+    <content>Classic basketball sneakers redesigned for the street.</content>
+  </post>
+  <post>
+    <title>Nike Air Max 90</title>
+    <category>new-arrivals</category>
+    <author>Admin</author>
+    <content>Innovation and comfort with the signature air chamber.</content>
+  </post>
+  <post>
+    <title>Puma Suede Classic</title>
+    <category>sneakers</category>
+    <author>Admin</author>
+    <content>Timeless street style and athletic performance.</content>
+  </post>
+</posts>

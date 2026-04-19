@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { dataService } from "../../services/dataService";
 import "./AdminPage.css";
+
 function AdminPage() {
   const [dbData, setDbData] = useState([]);
   const [importData, setImportData] = useState([]);
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
+
   const EXPORT_FORMATS = [
     { id: "json", label: "JSON", extension: ".json" },
     { id: "xml", label: "XML", extension: ".xml" },
@@ -18,30 +20,37 @@ function AdminPage() {
     { id: "ods", label: "ODS", extension: ".ods" },
     { id: "html", label: "HTML", extension: ".html" }
   ];
+
   const BINARY_FORMATS = ['xlsx', 'xls', 'ods', 'html'];
+
   useEffect(() => {
     loadDbData();
   }, []);
+
   const loadDbData = async () => {
     setLoading(true);
     try {
       const data = await dataService.fetchAll();
       setDbData(data);
     } catch (error) {
-      setStatus("Error al cargar los datos de la base de datos.");
+      setStatus("Error loading database records.");
     } finally {
       setLoading(false);
     }
   };
+
   const handleFileUpload = (e) => {
     const file = e.target.files[0];
     if (!file) return;
+
     const ext = file.name.split('.').pop().toLowerCase();
     const isValid = EXPORT_FORMATS.some(f => f.id === ext);
+
     if (!isValid) {
-      setStatus("Error: Formato de archivo no permitido.");
+      setStatus("Error: File format not allowed.");
       return;
     }
+
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
@@ -61,36 +70,45 @@ function AdminPage() {
           default: break;
         }
         setImportData(parsed);
-        setStatus("Archivo cargado correctamente.");
+        setStatus("File loaded successfully.");
       } catch (error) {
-        setStatus("Error al procesar el archivo.");
+        setStatus("Error processing file.");
       }
     };
+
     if (BINARY_FORMATS.includes(ext)) {
       reader.readAsArrayBuffer(file);
     } else {
       reader.readAsText(file);
     }
   };
+
   const handleEditCell = (index, field, value) => {
     const updated = [...importData];
     updated[index][field] = value;
     setImportData(updated);
   };
+
   const handleSaveToFirebase = async () => {
     if (importData.length === 0) return;
     setLoading(true);
     try {
-      await dataService.importData(importData);
-      setStatus("Datos importados con éxito.");
+      const dataWithDate = importData.map(item => ({
+        ...item,
+        date: item.date || new Date().toISOString(),
+        author: item.author || "Community User"
+      }));
+      await dataService.importData(dataWithDate);
+      setStatus("Data successfully imported.");
       setImportData([]);
       loadDbData();
     } catch (error) {
-      setStatus("Error al guardar en la base de datos.");
+      setStatus("Error saving to database.");
     } finally {
       setLoading(false);
     }
   };
+
   const handleExport = (formatId, dataToExport = dbData) => {
     if (dataToExport.length === 0) return;
     try {
@@ -108,49 +126,60 @@ function AdminPage() {
         default: break;
       }
     } catch (error) {
-      setStatus("Error al exportar los datos.");
+      setStatus("Error exporting data.");
     }
   };
+
   return (
     <main className="admin-page">
       <section className="admin-hero">
-        <h1 className="admin-title">Administración de Datos</h1>
-        <p className="admin-subtitle">Importa y exporta la información de la base de datos de UrbanKicks.</p>
+        <h1 className="admin-title">Data Administration</h1>
+        <p className="admin-subtitle">Import and export UrbanKicks database information.</p>
       </section>
+      
       {status && <div className="admin-status-bar">{status}</div>}
+
       <div className="admin-grid">
         <article className="admin-card">
-          <h2 className="admin-card-title">Importar Datos</h2>
+          <h2 className="admin-card-title">Import Data</h2>
           <div className="admin-controls">
-            <input 
-              type="file" 
-              onChange={handleFileUpload}
-              className="admin-file-input"
-            />
+            <label className="admin-file-label">
+              <input 
+                type="file" 
+                onChange={handleFileUpload}
+                className="admin-file-hidden"
+              />
+              <span className="admin-btn-secondary">Choose File</span>
+            </label>
+            <span className="admin-file-name">
+              {importData.length > 0 ? "File ready" : "No file chosen"}
+            </span>
             <button 
               onClick={handleSaveToFirebase}
               disabled={importData.length === 0 || loading}
               className="admin-btn-primary"
             >
-              Cargar a Firebase
+              Upload to Firebase
             </button>
           </div>
+
           {importData.length > 0 && (
             <div className="admin-table-wrapper">
               <div className="admin-table-header">
-                <h3 className="admin-table-title">Previsualización y Edición</h3>
+                <h3 className="admin-table-title">Preview and Editing</h3>
                 <div className="admin-mini-controls">
                   <select 
                     id="import-export-format"
                     className="admin-select"
+                    defaultValue=""
                     onChange={(e) => {
                       if (e.target.value) {
                         handleExport(e.target.value, importData);
-                        e.target.value = "";
+                        e.target.value = ""; 
                       }
                     }}
                   >
-                    <option value="">Exportar previsualización...</option>
+                    <option value="" disabled>Export preview...</option>
                     {EXPORT_FORMATS.map(f => (
                       <option key={f.id} value={f.id}>{f.label}</option>
                     ))}
@@ -160,10 +189,10 @@ function AdminPage() {
               <table className="admin-table">
                 <thead>
                   <tr>
-                    <th>Título</th>
-                    <th>Categoría</th>
-                    <th>Autor</th>
-                    <th>Contenido</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Author</th>
+                    <th>Content</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -180,8 +209,9 @@ function AdminPage() {
             </div>
           )}
         </article>
+
         <article className="admin-card">
-          <h2 className="admin-card-title">Exportar Datos</h2>
+          <h2 className="admin-card-title">Export Data</h2>
           <div className="admin-export-grid">
             {EXPORT_FORMATS.map(f => (
               <button key={f.id} onClick={() => handleExport(f.id)} className="admin-btn-secondary">
@@ -189,19 +219,20 @@ function AdminPage() {
               </button>
             ))}
           </div>
+          
           <div className="admin-table-wrapper">
             <div className="admin-table-header">
-              <h3 className="admin-table-title">Base de Datos Actual</h3>
-              <button onClick={loadDbData} className="admin-btn-text">Refrescar</button>
+              <h3 className="admin-table-title">Current Database</h3>
+              <button onClick={loadDbData} className="admin-btn-text">Refresh</button>
             </div>
-            {loading ? <p>Cargando registros...</p> : (
+            {loading ? <p>Loading records...</p> : (
               <table className="admin-table">
                 <thead>
                   <tr>
                     <th>ID</th>
-                    <th>Título</th>
-                    <th>Categoría</th>
-                    <th>Autor</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Author</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -222,4 +253,5 @@ function AdminPage() {
     </main>
   );
 }
+
 export default AdminPage;

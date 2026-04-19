@@ -51,14 +51,25 @@
 }
 .admin-controls {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
   align-items: center;
   margin-bottom: 1.5rem;
   flex-wrap: wrap;
 }
-.admin-file-input {
-  color: var(--text-color);
-  font-size: 0.9rem;
+
+.admin-file-label {
+  cursor: pointer;
+}
+
+.admin-file-hidden {
+  display: none;
+}
+
+.admin-file-name {
+  font-size: 0.85rem;
+  color: var(--subtitle-color);
+  opacity: 0.8;
+  min-width: 120px;
 }
 .admin-btn-primary {
   background-color: var(--primary-color);

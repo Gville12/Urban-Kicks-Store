@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { sneakers } from "../../data/sneakers";
 import DestinationCard from "../../components/destination-card/DestinationCard";
 import Map from "../../components/map/Map";
@@ -6,11 +6,13 @@ import Promo from "../../components/promo/Promo";
 import SneakerQuiz from "../../components/sneaker-quiz/SneakerQuiz";
 import ForumFeed from "../../components/forum-feed/ForumFeed";
 import "./Home.css";
+
 function Home() {
   const [showSpecial, setShowSpecial] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsPerView, setItemsPerView] = useState(3);
-  useState(() => {
+
+  useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 650) {
         setItemsPerView(1);

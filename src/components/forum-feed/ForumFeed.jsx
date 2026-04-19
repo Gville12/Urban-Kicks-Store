@@ -30,9 +30,10 @@ function ForumFeed() {
     });
     return () => unsubscribe();
   }, []);
-  const filteredPosts = posts.filter(post =>
-    post.category.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredPosts = posts.filter(post => {
+    const category = post.category || "";
+    return category.toLowerCase().includes(searchTerm.toLowerCase());
+  });
   const handleAddPost = async (e) => {
     e.preventDefault();
     if (!newPost.title || !newPost.content) return;
@@ -172,7 +173,7 @@ function ForumFeed() {
                <>
                  <h2 className="post-title">{post.title}</h2>
                  <p className="post-category">{post.category}</p>
-                 <p className="post-meta">By {post.author} on {new Date(post.date).toLocaleDateString()}</p>
+                 <p className="post-meta">By {post.author} on {post.date ? new Date(post.date).toLocaleDateString() : "Unknown date"}</p>
                  <p className="post-content">{post.content}</p>
                  <div className="card-actions">
                    <button onClick={() => handleEditClick(post)} className="btn-edit">Edit</button>
