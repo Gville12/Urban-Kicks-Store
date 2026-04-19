@@ -1,16 +1,23 @@
 [
   {
-    "title": "Air Jordan 1 Retro High OG",
-    "category": "Sneakers",
+    "id": "1",
+    "title": "Adidas Forum Low",
+    "category": "zapatillas",
     "author": "Admin",
-    "content": "A classic silhouette that never goes out of style.",
-    "date": "2026-04-13T10:00:00.000Z"
+    "content": "Clásicas zapatillas de baloncesto."
   },
   {
-    "title": "Nike Dunk Low 'Panda'",
-    "category": "Sneakers",
-    "author": "SneakerHead",
-    "content": "The most versatile colorway for daily wear.",
-    "date": "2026-04-12T15:30:00.000Z"
+    "id": "2",
+    "title": "Nike Air Max 90",
+    "category": "novedades",
+    "author": "Admin",
+    "content": "Innovación y confort con cámara de aire."
+  },
+  {
+    "id": "3",
+    "title": "Puma Suede Classic",
+    "category": "zapatillas",
+    "author": "Admin",
+    "content": "Deporte y estilo callejero."
   }
 ]

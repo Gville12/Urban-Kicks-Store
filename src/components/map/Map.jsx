@@ -1,7 +1,6 @@
 
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-
 function Map() {
   return (
     <MapContainer center={[28.1248, -15.4300]} zoom={14} className="map">
@@ -15,5 +14,4 @@ function Map() {
     </MapContainer>
   );
 }
-
 export default Map;

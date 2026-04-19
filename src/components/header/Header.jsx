@@ -2,40 +2,32 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Logo from "../logo/Logo";
 import "./Header.css";
-
 function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
-
   useEffect(() => {
-
     const savedMode = localStorage.getItem("darkMode");
     if (savedMode === "true") {
       setIsDarkMode(true);
       document.body.classList.add("dark-mode");
     }
   }, []);
-
   const toggleDarkMode = () => {
     const newMode = !isDarkMode;
     setIsDarkMode(newMode);
     localStorage.setItem("darkMode", newMode.toString());
-
     if (newMode) {
       document.body.classList.add("dark-mode");
     } else {
       document.body.classList.remove("dark-mode");
     }
   };
-
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
-
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
   };
-
   return (
     <header className="main-header">
       <div className="header-inner">
@@ -47,7 +39,6 @@ function Header() {
             </span>
           </Link>
         </div>
-
         <nav className="main-nav">
           <Link to="/home" className="nav-link">
             Home
@@ -65,7 +56,6 @@ function Header() {
             Admin
           </Link>
         </nav>
-
         <div className="header-cta">
           <button className="dark-mode-toggle" onClick={toggleDarkMode} title="Toggle Dark/Light Mode" aria-label="Toggle Dark Mode" style={{ background: "transparent", border: "none", cursor: "pointer", color: "var(--text-color)", display: "flex", alignItems: "center", justifyContent: "center", padding: "0.5rem", marginRight: "0.5rem", borderRadius: "8px", transition: "background-color 0.2s" }}>
             {isDarkMode ? (
@@ -100,7 +90,6 @@ function Header() {
           </button>
         </div>
       </div>
-
       {isMobileMenuOpen && (
         <div className="mobile-dropdown">
           <nav className="mobile-nav">
@@ -116,5 +105,4 @@ function Header() {
     </header>
   );
 }
-
 export default Header;

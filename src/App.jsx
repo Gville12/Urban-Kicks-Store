@@ -9,7 +9,6 @@ import Privacy from "./pages/privacy/Privacy";
 import Terms from "./pages/terms/Terms";
 import Rss from "./pages/rss/Rss";
 import AdminPage from "./pages/admin/AdminPage";
-
 function App() {
   return (
     <BrowserRouter>
@@ -29,5 +28,4 @@ function App() {
     </BrowserRouter>
   );
 }
-
 export default App;

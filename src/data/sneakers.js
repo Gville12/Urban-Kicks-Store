@@ -36,4 +36,3 @@ export const sneakers = [
     isNew: true
   }
 ];
-

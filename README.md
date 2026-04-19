@@ -6,7 +6,7 @@ The project focuses on clean UI, simple navigation, and responsive layouts using
 
 ---
 
-## 📝 Main Screen Description
+## Main Screen Description
 
 The **home page** (`/` and `/home`) acts as the main landing page of the project:
 
@@ -20,9 +20,9 @@ All sections are responsive and adapt to different screen sizes using Flexbox an
 
 ---
 
-## 🧩 Third‑party Components & Libraries
+## Third-party Components & Libraries
 
-These are the main third‑party libraries used in the project:
+These are the main third-party libraries used in the project:
 
 - **React Router DOM**: client-side routing between the Home, About and Contact pages.
   - Documentation: `https://reactrouter.com/`
@@ -32,7 +32,7 @@ These are the main third‑party libraries used in the project:
 
 ---
 
-## 📚 Helpful Tutorials & References
+## Helpful Tutorials & References
 
 Some tutorials and articles that inspired or helped build this project:
 
@@ -49,7 +49,7 @@ You can add any extra tutorials or resources that you personally used while work
 
 ---
 
-## 🧱 Project Structure & Naming Conventions
+## Project Structure & Naming Conventions
 
 The project follows these structural and naming rules:
 
@@ -60,7 +60,7 @@ The project follows these structural and naming rules:
 - `src/pages`: top-level pages for routing.
   - Each page has its own folder using **kebab-case** (e.g. `home`, `about`, `contact`).
   - Page files use **PascalCase** (e.g. `Home.jsx`, `About.jsx`, `Contact.jsx`).
-- `src/data`: data files in **kebab-case** (e.g. `sneakers.js`) exporting JSON‑like arrays.
+- `src/data`: data files in **kebab-case** (e.g. `sneakers.js`) exporting JSON-like arrays.
 - CSS files for components and pages also use **PascalCase** (e.g. `Home.css`, `About.css`).
 - Class names and ids in JSX use **kebab-case** (e.g. `className="sneaker-card"`).
 - JavaScript variables use **camelCase** (e.g. `sneakerList`, `isNew`).
@@ -69,13 +69,13 @@ This naming scheme keeps the codebase consistent and easier to navigate.
 
 ---
 
-## 🧠 Clean Code & UX Considerations
+## Clean Code & UX Considerations
 
 Some examples of clean code and UX decisions applied in the project:
 
 - **Small, focused components**:
   - `DestinationCard` is a reusable card that receives data via props and focuses only on presentation.
-  - Page components (`Home`, `About`, `Contact`) are responsible for layout and composition, not low‑level styling.
+  - Page components (`Home`, `About`, `Contact`) are responsible for layout and composition, not low-level styling.
 - **DRY principles**:
   - Header and Footer are shared across all pages through the main `App` layout.
   - Sneaker data is stored in a single JSON array (`src/data/sneakers.js`) and consumed from there.
@@ -88,7 +88,7 @@ Some examples of clean code and UX decisions applied in the project:
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -122,7 +122,7 @@ Some examples of clean code and UX decisions applied in the project:
 
 ---
 
-## 🗺️ Pages Overview
+## Pages Overview
 
 - **Home** (`/` and `/home`):
   - Hero banner, highlight section and responsive grid of sneakers loaded from a JSON array.
@@ -136,7 +136,7 @@ Some examples of clean code and UX decisions applied in the project:
 
 ---
 
-## ⭐ Advanced Features
+## Advanced Features
 
 To maximize the project grade, the following 3 interactive React features have been implemented from scratch:
 
@@ -147,7 +147,7 @@ To maximize the project grade, the following 3 interactive React features have b
 
 ---
 
-## 🎨 Design Reference (Figma)
+## Design Reference (Figma)
 
 The visual design and layout inspiration for this project is based on the following Figma community file:
 
@@ -170,7 +170,7 @@ While the implementation is adapted to fit the UrbanKicks brand concept, the Fig
 
 ---
 
-## 🌳 Git Branching (main & develop)
+## Git Branching (main & develop)
 
 To match the assignment requirements, you can use the following simple branching strategy:
 
@@ -197,11 +197,11 @@ To match the assignment requirements, you can use the following simple branching
 
 ---
 
-## 🔗 Firebase Hosting Deployment
+## Firebase Hosting Deployment
 > **Live Project Link**: https://urban-kicks-store.web.app
 
 
-## 📸 RSS Reader Demonstration
+## RSS Reader Demonstration
 Below is the screenshot using an RSS Feed Reader software (Showing the local `/feed.xml` import pointing to the Home page):
 
 <img src="public/screenshot1.png" width="400" alt="RSS Reader Screenshot 1" />
@@ -210,19 +210,30 @@ Below is the screenshot using an RSS Feed Reader software (Showing the local `/f
 
 ---
 
-## 📂 Data Import/Export (UT4 Requirements)
+## Data Import/Export & Advanced Analytics (UT4 Compliance)
 
-The application supports importing and exporting data in three different formats. Below are links to the example files:
+The application features a robust data management system for importing and exporting platform data, strictly following the technical requirements for the UT4 synthesis activity.
 
-- [Example Data (JSON)](/examples/datos.json)
-- [Example Data (CSV)](/examples/datos.csv)
-- [Example Data (XML)](/examples/datos.xml)
+### Sample Import Files (10 Formats)
+Use these functional samples to test the import capabilities. Our system parses 10 distinct structures:
 
-Features:
-- **Centralized Service**: All Firebase access is centralized in `src/services/firebase.js`.
-- **Dynamic Export**: Users can export the current live data from Firebase to any of the supported formats.
-- **Editable Import**: Before final submission to Firebase, users can live-edit the imported data in a table format.
-- **Git Flow**: The project uses a dedicated `feature/import-and-export` branch, merged into `develop` and then into `main`.
+| Default Formats | Modern Formats (Bonus) | Spreadsheet Formats (Bonus 50%) |
+| :--- | :--- | :--- |
+| [datos.json](/examples/datos.json) | [datos.yaml](/examples/datos.yaml) | [datos.xlsx](/examples/datos.xlsx) |
+| [datos.csv](/examples/datos.csv) | [datos.tsv](/examples/datos.tsv) | [datos.xls](/examples/datos.xls) |
+| [datos.xml](/examples/datos.xml) | [datos.txt](/examples/datos.txt) | [datos.ods](/examples/datos.ods) |
+| | [datos.html](/examples/datos.html) | |
+
+### Technical Compliance
+- **Centralized Service Architecture**: Following best practices, all Firebase interactions and parsing logic are centralized in the `src/services/` directory (`firebase.js` and `dataService.js`). Components do not access the DB directly.
+- **Dynamic Real-time Exporting**: Generate and download any of the 10 formats dynamically based on the current live state of the Firestore database.
+- **Admin Interface**: A clean UI in the Admin page allows for data simulation, status messages, and live editing of imported data before committing to the cloud.
+- **Git Strategy**: Standard feature-branch workflow used:
+  - Branch: `feature/import-and-export`
+  - Merged into: `develop`
+  - Finally merged into: `main`
+- **Spreadsheet Support (Extra Grade)**: Full integration with **Microsoft Excel (.xlsx, .xls)** and **LibreOffice Calc (.ods)** using the `xlsx` library, adding significant value and technical complexity to the final delivery.
+
 
 
 ---
@@ -243,3 +254,4 @@ The React Compiler is currently not compatible with SWC. See [this issue](https:
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+ate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

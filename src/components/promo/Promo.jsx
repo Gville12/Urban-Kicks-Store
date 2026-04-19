@@ -14,5 +14,4 @@ function Promo({ message }) {
         </div>
     );
 }
-
 export default Promo;

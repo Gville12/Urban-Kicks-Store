@@ -1,7 +1,6 @@
 
 import Map from "../../components/map/Map";
 import "./Contact.css";
-
 function Contact() {
   return (
     <main className="contact-page">
@@ -12,7 +11,6 @@ function Contact() {
           Gran Canaria concept store.
         </p>
       </section>
-
       <section className="contact-layout">
         <div className="contact-info">
           <div className="contact-block">
@@ -20,7 +18,6 @@ function Contact() {
             <p className="contact-text">UrbanKicks Concept Store</p>
             <p className="contact-text">Calle Triana 45</p>
             <p className="contact-text">35001 · Las Palmas de Gran Canaria, Spain</p>
-
             <div className="contact-hours">
               <p className="contact-text">
                 <strong>Opening hours</strong>
@@ -29,25 +26,21 @@ function Contact() {
               <p className="contact-text">Sat: 11:00 – 19:00</p>
             </div>
           </div>
-
           <div className="contact-block">
             <h2 className="contact-block-title">Contact details</h2>
             <p className="contact-text">Email: support@urbankicks.demo</p>
             <p className="contact-text">Phone: +34 600 123 456</p>
           </div>
-
           <div className="contact-map-wrapper">
             <Map />
           </div>
         </div>
-
         <div className="contact-form-wrapper">
           <h2 className="contact-form-title">Send us a message</h2>
           <p className="contact-form-text">
             Share your question and we will reply within one business day. This form is for demo
             purposes only; no data is actually submitted.
           </p>
-
           <form className="contact-form">
             <div className="form-row">
               <div className="form-field">
@@ -68,7 +61,6 @@ function Contact() {
                 />
               </div>
             </div>
-
             <div className="form-field">
               <label className="form-label" htmlFor="subject">
                 Subject
@@ -80,7 +72,6 @@ function Contact() {
                 placeholder="Sizing, orders, store visit..."
               />
             </div>
-
             <div className="form-field">
               <label className="form-label" htmlFor="message">
                 Message
@@ -92,7 +83,6 @@ function Contact() {
                 placeholder="Tell us how we can help you."
               ></textarea>
             </div>
-
             <button type="submit" className="form-submit-button">
               Send message
             </button>
@@ -102,6 +92,4 @@ function Contact() {
     </main>
   );
 }
-
 export default Contact;
-

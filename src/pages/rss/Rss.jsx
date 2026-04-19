@@ -1,5 +1,4 @@
 import "./Rss.css";
-
 function Rss() {
     const rssFeeds = [
         {
@@ -18,7 +17,6 @@ function Rss() {
             link: "https://www.complex.com/sneakers/"
         }
     ];
-
     return (
         <main className="rss-page">
             <section className="rss-header-section">
@@ -30,7 +28,6 @@ function Rss() {
                     </a>
                 </div>
             </section>
-
             <section className="rss-content-section">
                 <div className="rss-grid">
                     {rssFeeds.map((feed, index) => (
@@ -47,5 +44,4 @@ function Rss() {
         </main>
     );
 }
-
 export default Rss;

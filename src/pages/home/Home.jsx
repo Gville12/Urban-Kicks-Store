@@ -6,12 +6,10 @@ import Promo from "../../components/promo/Promo";
 import SneakerQuiz from "../../components/sneaker-quiz/SneakerQuiz";
 import ForumFeed from "../../components/forum-feed/ForumFeed";
 import "./Home.css";
-
 function Home() {
   const [showSpecial, setShowSpecial] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsPerView, setItemsPerView] = useState(3);
-
   useState(() => {
     const handleResize = () => {
       if (window.innerWidth < 650) {
@@ -26,21 +24,17 @@ function Home() {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
   const totalItems = sneakers.length;
-
   const nextSlide = () => {
     if (currentIndex < totalItems - itemsPerView) {
       setCurrentIndex(prev => prev + 1);
     }
   };
-
   const prevSlide = () => {
     if (currentIndex > 0) {
       setCurrentIndex(prev => prev - 1);
     }
   };
-
   return (
     <main className="home-page">
       <section className="hero-section">
@@ -69,9 +63,7 @@ function Home() {
           </p>
         </div>
       </section>
-
       <SneakerQuiz />
-
       <section className="sneaker-section">
         <div className="section-header" style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div>
@@ -85,7 +77,6 @@ function Home() {
             <button className="slider-btn" onClick={nextSlide}>&gt;</button>
           </div>
         </div>
-
         <div className="slider-container">
           <div className="sneakers-slider" style={{ transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)` }}>
             {sneakers.map(sneaker => (
@@ -103,7 +94,6 @@ function Home() {
           </div>
         </div>
       </section>
-
       <section className="map-section">
         <div className="section-header">
           <h2 className="section-title">Visit our Flagship Store</h2>
@@ -115,10 +105,8 @@ function Home() {
           <Map />
         </div>
       </section>
-
       <ForumFeed />
     </main>
   );
 }
-
 export default Home;

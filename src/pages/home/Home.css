@@ -3,7 +3,6 @@
   max-width: 1200px;
   margin: 0 auto;
 }
-
 .hero-section {
   display: flex;
   gap: 3rem;
@@ -12,12 +11,10 @@
   margin-bottom: 3rem;
   flex-wrap: wrap;
 }
-
 .hero-content {
   flex: 1 1 260px;
   max-width: 620px;
 }
-
 .hero-tagline {
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -26,27 +23,23 @@
   margin-bottom: 0.75rem;
   font-weight: 600;
 }
-
 .hero-title {
   font-size: 2.75rem;
   line-height: 1.1;
   margin: 0 0 1rem;
   color: var(--text-color);
 }
-
 .hero-subtitle {
   font-size: 1rem;
   color: var(--subtitle-color);
   max-width: 30rem;
   margin-bottom: 1.5rem;
 }
-
 .hero-actions {
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
 }
-
 .primary-button {
   background-color: var(--primary-color);
   color: #ffffff;
@@ -57,11 +50,9 @@
   cursor: pointer;
   transition: background-color 0.2s;
 }
-
 .primary-button:hover {
   background-color: #6d28d9;
 }
-
 .secondary-button {
   background-color: var(--card-bg);
   color: var(--primary-color);
@@ -72,13 +63,10 @@
   cursor: pointer;
   transition: all 0.2s;
 }
-
 .secondary-button:hover {
   background-color: #f5f3ff;
   border-color: #a78bfa;
 }
-
-
 .hero-highlight {
   flex: 0 0 260px;
   background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
@@ -86,7 +74,6 @@
   border-radius: 1.5rem;
   padding: 1.5rem 1.75rem;
 }
-
 .highlight-label {
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -94,60 +81,49 @@
   margin-bottom: 0.5rem;
   color: #cccccc;
 }
-
 .highlight-text {
   font-size: 0.95rem;
   margin: 0.25rem 0;
 }
-
 .highlight-amount {
   font-weight: 600;
 }
-
 .sneaker-section {
   margin-top: 2rem;
 }
-
 .section-header {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
-
 .section-title {
   font-size: 1.5rem;
   margin: 0;
   color: var(--text-color);
 }
-
 .section-subtitle {
   font-size: 0.95rem;
   color: var(--subtitle-color);
   max-width: 32rem;
 }
-
 .slider-container {
   overflow: hidden;
   width: 100%;
   padding-bottom: 1rem;
 }
-
 .sneakers-slider {
   display: flex;
   transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
-
 .slide-item {
   padding: 0 0.75rem;
   flex: 0 0 auto;
 }
-
 .slider-controls {
   display: flex;
   gap: 0.5rem;
 }
-
 .slider-btn {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -162,13 +138,11 @@
   font-size: 1.25rem;
   transition: all 0.2s;
 }
-
 .slider-btn:hover {
   background: var(--primary-color);
   color: white;
   border-color: var(--primary-color);
 }
-
 .sneaker-card {
   background-color: var(--card-bg);
   border-radius: 1.25rem;
@@ -179,25 +153,21 @@
   flex-direction: column;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-
 .sneaker-card:hover {
   border-color: #c4b5fd;
   box-shadow: 0 4px 12px rgba(124, 58, 237, 0.1);
 }
-
 .sneaker-card-image-wrapper {
   position: relative;
   padding: 1rem;
   background: var(--border-color);
 }
-
 .sneaker-card-image {
   width: 100%;
   height: 220px;
   object-fit: cover;
   border-radius: 1rem;
 }
-
 .sneaker-card-badge {
   position: absolute;
   top: 1.25rem;
@@ -210,7 +180,6 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-
 .sneaker-card-body {
   padding: 1rem 1.25rem 1.25rem;
   display: flex;
@@ -218,19 +187,16 @@
   gap: 0.75rem;
   flex: 1;
 }
-
 .sneaker-card-header {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
-
 .sneaker-card-title {
   font-size: 1.05rem;
   margin: 0;
   color: var(--text-color);
 }
-
 .sneaker-card-brand {
   font-size: 0.8rem;
   color: var(--text-color);
@@ -238,14 +204,12 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
-
 .sneaker-card-description {
   font-size: 0.9rem;
   color: var(--text-color);
   opacity: 0.8;
   margin: 0;
 }
-
 .sneaker-card-footer {
   display: flex;
   align-items: center;
@@ -253,13 +217,11 @@
   margin-top: auto;
   padding-top: 0.75rem;
 }
-
 .sneaker-card-price {
   font-weight: 600;
   font-size: 1.05rem;
   color: var(--primary-color);
 }
-
 .sneaker-card-button {
   border-radius: 999px;
   border: 1px solid #7c3aed;
@@ -271,36 +233,29 @@
   cursor: pointer;
   transition: background-color 0.2s;
 }
-
 .sneaker-card-button:hover {
   background-color: #6d28d9;
 }
-
 @media (max-width: 900px) {
   .hero-section {
     flex-direction: column;
     align-items: flex-start;
   }
-
   .hero-highlight {
     width: 100%;
   }
 }
-
 @media (max-width: 600px) {
   .home-page {
     padding-top: 4rem;
   }
-
   .hero-title {
     font-size: 2.1rem;
   }
 }
-
 .map-section {
   margin-top: 4rem;
 }
-
 .home-map-wrapper {
   height: 400px;
   width: 100%;

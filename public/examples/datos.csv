@@ -1,3 +1,4 @@
-title,category,author,content,date
-"Yeezy Boost 350 V2","Sneakers","KanyeFan","Iconic comfort and style.","2026-04-11T09:00:00.000Z"
-"New Balance 550","Sneakers","VintageLover","The retro basketball shoe making a comeback.","2026-04-10T12:00:00.000Z"
+id,title,category,author,content
+1,Adidas Forum Low,zapatillas,Admin,Clásicas zapatillas de baloncesto.
+2,Nike Air Max 90,novedades,Admin,Innovación y confort con cámara de aire.
+3,Puma Suede Classic,zapatillas,Admin,Deporte y estilo callejero.

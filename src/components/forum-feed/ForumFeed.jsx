@@ -11,17 +11,13 @@ import {
 } from "firebase/firestore";
 import { db } from "../../services/firebase";
 import "./ForumFeed.css";
-
 function ForumFeed() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-
   const [newPost, setNewPost] = useState({ title: "", category: "General", content: "" });
-
   const [editingPostId, setEditingPostId] = useState(null);
   const [editFormData, setEditFormData] = useState({ title: "", category: "", content: "" });
-
   useEffect(() => {
     const q = query(collection(db, "posts"), orderBy("date", "desc"));
     const unsubscribe = onSnapshot(q, (querySnapshot) => {
@@ -32,18 +28,14 @@ function ForumFeed() {
       setPosts(postsData);
       setLoading(false);
     });
-
     return () => unsubscribe();
   }, []);
-
   const filteredPosts = posts.filter(post =>
     post.category.toLowerCase().includes(searchTerm.toLowerCase())
   );
-
   const handleAddPost = async (e) => {
     e.preventDefault();
     if (!newPost.title || !newPost.content) return;
-
     try {
       const postToAdd = {
         title: newPost.title,
@@ -52,7 +44,6 @@ function ForumFeed() {
         content: newPost.content,
         date: new Date().toISOString()
       };
-
       await addDoc(collection(db, "posts"), postToAdd);
       setNewPost({ title: "", category: "General", content: "" });
     } catch (error) {
@@ -60,7 +51,6 @@ function ForumFeed() {
       alert("Error adding post. Check your Firestore rules.");
     }
   };
-
   const handleDeletePost = async (id) => {
     try {
       await deleteDoc(doc(db, "posts", id));
@@ -68,16 +58,13 @@ function ForumFeed() {
       console.error("Error deleting post: ", error);
     }
   };
-
   const handleEditClick = (post) => {
     setEditingPostId(post.id);
     setEditFormData({ title: post.title, category: post.category, content: post.content });
   };
-
   const handleCancelEdit = () => {
     setEditingPostId(null);
   };
-
   const handleSaveEdit = async (id) => {
     try {
       const postRef = doc(db, "posts", id);
@@ -91,7 +78,6 @@ function ForumFeed() {
       console.error("Error updating post: ", error);
     }
   };
-
   if (loading) {
     return (
       <section className="forum-feed-section">
@@ -102,14 +88,12 @@ function ForumFeed() {
       </section>
     );
   }
-
   return (
     <section className="forum-feed-section">
       <div className="section-header">
         <h2 className="section-title">Community Feed (Firebase CRUD)</h2>
         <p className="section-subtitle">Connect with other sneakerheads. Real-time database enabled.</p>
       </div>
-
       <div className="forum-create-box">
         <h3>Publish new Post</h3>
         <form onSubmit={handleAddPost} className="forum-create-form">
@@ -142,9 +126,7 @@ function ForumFeed() {
           <button type="submit" className="btn-primary">Add Post</button>
         </form>
       </div>
-
       <hr className="feed-divider" />
-
       <div className="forum-search">
         <input
           type="text"
@@ -154,11 +136,9 @@ function ForumFeed() {
           className="forum-search-input"
         />
       </div>
-
       <div className="forum-posts-grid">
         {filteredPosts.map(post => (
           <div key={post.id} className="forum-post-card">
-
             {editingPostId === post.id ? (
               <div className="edit-mode-form">
                 <input
@@ -194,14 +174,12 @@ function ForumFeed() {
                  <p className="post-category">{post.category}</p>
                  <p className="post-meta">By {post.author} on {new Date(post.date).toLocaleDateString()}</p>
                  <p className="post-content">{post.content}</p>
- 
                  <div className="card-actions">
                    <button onClick={() => handleEditClick(post)} className="btn-edit">Edit</button>
                    <button onClick={() => handleDeletePost(post.id)} className="btn-delete">Delete</button>
                  </div>
                </>
              )}
- 
            </div>
          ))}
          {filteredPosts.length === 0 && (
@@ -211,5 +189,4 @@ function ForumFeed() {
      </section>
    );
  }
- 
  export default ForumFeed;
